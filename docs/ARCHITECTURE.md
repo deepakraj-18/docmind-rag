@@ -22,7 +22,7 @@ flowchart TD
     J --> L[format_citations node<br/>number sources 1..n]
     K --> L
     L --> M[JSON: answer + citations + sources + debug]
-    M --> N[Chat UI: answer, citation chips,<br/>sources panel, debug panel]
+    M --> N[Reading UI: answer, superscript citations,<br/>sources panel, debug panel]
 ```
 
 ## LangGraph graph

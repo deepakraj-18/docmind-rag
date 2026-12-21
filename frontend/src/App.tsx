@@ -10,9 +10,9 @@ import type { Doc } from "./types";
 export default function App() {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [suggested, setSuggested] = useState<string[]>([]);
-  const [backendMode, setBackendMode] = useState("…");
+  const [backendMode, setBackendMode] = useState("Checking the backend…");
   const [showDebug, setShowDebug] = useState(true);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const { messages, loading, error, setError, ask } = useChat();
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -27,11 +27,19 @@ export default function App() {
         setSuggested(d.suggested_questions ?? []);
       })
       .catch(() =>
-        setError("Backend not reachable. Start it with: uvicorn app.main:app --reload (in backend/)")
+        setError(
+          "The backend isn't answering. Start it from the backend folder with: uvicorn app.main:app --reload"
+        )
       );
     fetchHealth()
-      .then((d) => setBackendMode(d.mode === "llm" ? `LLM · ${d.model}` : "Demo mode (no API key)"))
-      .catch(() => setBackendMode("offline"));
+      .then((d) =>
+        setBackendMode(
+          d.mode === "llm"
+            ? `Answers written by ${d.model}, using only the passages retrieved below.`
+            : "Demo mode: no API key is set, so answers are quoted word for word from the documents."
+        )
+      )
+      .catch(() => setBackendMode("The backend is offline."));
   }, [setError]);
 
   useEffect(() => {
@@ -61,34 +69,38 @@ export default function App() {
 
       <main className="chat">
         <div className="messages">
-          {messages.length === 0 && (
-            <div className="empty">
-              <h2>Ask your documents anything</h2>
-              <p>
-                Two sample documents are preloaded. Every answer cites the exact
-                passages it came from.
-              </p>
-              <div className="chips">
-                {suggested.map((q) => (
-                  <button key={q} onClick={() => ask(q, docs)}>
-                    {q}
-                  </button>
-                ))}
+          <div className="column">
+            {messages.length === 0 && (
+              <div className="empty">
+                <h2 className="serif">Ask a question about these documents.</h2>
+                <p>
+                  Two sample documents are loaded on the left. Add your own if
+                  you like, then ask below — every answer shows the passages
+                  it came from.
+                </p>
+                {suggested.length > 0 && (
+                  <div className="suggested">
+                    <h3>Try one of these</h3>
+                    <ul>
+                      {suggested.map((q) => (
+                        <li key={q}>
+                          <button onClick={() => ask(q, docs)}>{q}</button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-            </div>
-          )}
+            )}
 
-          {messages.map((m, i) => (
-            <ChatMessage key={i} message={m} />
-          ))}
+            {messages.map((m, i) => (
+              <ChatMessage key={i} message={m} />
+            ))}
 
-          {loading && (
-            <div className="msg assistant">
-              <div className="bubble typing">Retrieving passages…</div>
-            </div>
-          )}
-          {error && <p className="error">{error}</p>}
-          <div ref={bottomRef} />
+            {loading && <p className="looking serif">Looking through the documents…</p>}
+            {error && <p className="error">{error}</p>}
+            <div ref={bottomRef} />
+          </div>
         </div>
 
         {showDebug && <DebugPanel message={lastAssistant} />}

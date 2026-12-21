@@ -1,7 +1,9 @@
 # DocMind Frontend — React + TypeScript (Vite)
 
-Chat UI for DocMind: sidebar documents, message bubbles with citation
-chips, sources panel, retrieval debug panel, dark/light theme.
+Reading UI for DocMind: document list in the sidebar, questions as
+headings, answers as plain text with superscript citations, a sources
+reference list, and a retrieval details table. Warm paper light theme
+by default, muted dark theme on toggle.
 
 ```bash
 npm install

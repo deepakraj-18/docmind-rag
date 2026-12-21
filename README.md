@@ -17,9 +17,11 @@ optional OpenAI generation. **Works with no API key** (demo mode).
 - TF-IDF + cosine retrieval, fully local, zero-cost, deterministic
 - Demo mode: extractive verbatim answers with citations (no hallucination)
 - LLM mode: set `OPENAI_API_KEY`, same passages ground a generated answer
-- Citation chips, sources panel with scores, retrieval debug panel
+- Superscript citations linking to a sources list with match scores,
+  retrieval details table
 - Suggested questions, typing effect, loading/empty/error states
-- Dark/light theme, responsive layout, backend tests
+- Warm paper light theme by default, muted dark theme, responsive
+  layout, backend tests. Design notes: [docs/DESIGN.md](docs/DESIGN.md)
 
 ## Architecture
 
